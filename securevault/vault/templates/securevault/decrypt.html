@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<h3>Decrypt: {{keyobj.label}}</h3>
+<form method="post">{% csrf_token %}
+{{ form|crispy }}
+<button class="btn btn-primary">Decrypt</button>
+</form>
+{% if plaintext %}
+<br>
+<pre>{{plaintext}}</pre>
+{% endif %}
+{% endblock %}
